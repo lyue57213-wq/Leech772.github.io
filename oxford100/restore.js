@@ -34,33 +34,43 @@ function restore(pack){
  if(local&&!Array.isArray(local.known))throw Error('无法识别已有进度');
  let state={...old,tab:'words'};
  if(local){
-  const base=(local.updated||0)>=old.updated?local:old;
+  const newestWord=Math.max(0,...Object.values(local.wt||{}),...(local.log||[]).map(a=>Number(a[0])||0));
+  const progressed=newestWord>old.updated || local.resetAt>old.updated;
+  const base=progressed&&(local.updated||0)>=old.updated?local:old;
   const logs=[...(old.log||[]),...(local.log||[])].filter(x=>x[0]>=Math.max(old.resetAt||0,local.resetAt||0));
   state={...base,...syncMergeWords(local,old),tab:'words',resetAt:Math.max(local.resetAt||0,old.resetAt||0),sentenceStages:{...old.sentenceStages,...local.sentenceStages},log:[...new Map(logs.map(x=>[JSON.stringify(x),x])).values()].sort((a,b)=>a[0]-b[0]).slice(-500)};
  }
  const ck='oxford100_course19_v1',lc=read(ck),oc=pack.course19;
- const course=lc?{...(lc.updated>=oc.updated?lc:oc),answers:recent(lc.answers,oc.answers,'updated'),visited:{...oc.visited,...lc.visited},bookmarks:{...oc.bookmarks,...lc.bookmarks}}:oc;
+ const course=lc?{...((Object.keys(lc.answers||{}).length||Object.keys(lc.bookmarks||{}).length)&&lc.updated>=oc.updated?lc:oc),answers:recent(lc.answers,oc.answers,'updated'),visited:{...oc.visited,...lc.visited},bookmarks:{...oc.bookmarks,...lc.bookmarks}}:oc;
  const writes=[[k,state],[ck,course]];
  for(const field of ['sentences','modules','essays']){
   const key='oxford100_'+field+'_v1';writes.push([key,recent(read(key)||{},pack[field],'t')]);
  }
- for(const [key,value] of writes)localStorage.setItem(key,JSON.stringify(value));
- localStorage.setItem(marker,'1');
+ const before=writes.map(([key])=>[key,localStorage.getItem(key)]);
+ try {
+  for(const [key,value] of writes)localStorage.setItem(key,JSON.stringify(value));
+  localStorage.setItem(marker,'1');
+ } catch(error){
+  for(const [key,raw] of before){if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw)}
+  throw error;
+ }
 }
 async function start(){
  const status=document.getElementById('status'),resume=document.getElementById('resume');
  try{
- if(localStorage.getItem(marker)!=='1'){
+ const auto=new URL(location.href).searchParams.has('continue');
+ const here=read('oxford100_v1');
+ if(!(here?.resetAt>0 && localStorage.getItem(marker)==='1') && (localStorage.getItem(marker)!=='1'||!here?.known?.length||(/^[a-f0-9]{64}$/.test(location.hash.slice(1)) && !localStorage.getItem(marker+'.verified')))){
   const keyText=location.hash.slice(1);
   if(!/^[a-f0-9]{64}$/.test(keyText))throw Error('请从聊天里的专属恢复链接打开，或在进度页导入原 JSON 文件。');
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(keyText.match(/../g),v=>parseInt(v,16)),{name:'AES-GCM'},false,['decrypt']);
   const response=await fetch('progress.bin');if(!response.ok)throw Error();
   const bytes=new Uint8Array(await response.arrayBuffer());
   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
-  restore(JSON.parse(new TextDecoder().decode(data)));
+  restore(JSON.parse(new TextDecoder().decode(data)));localStorage.setItem(marker+'.verified','1');
  }
  history.replaceState(null,'','restore.html');
- const s=read('oxford100_v1');
+ const s=read('oxford100_v1');if(auto && s){location.replace(resume.href);return}
  status.textContent='进度已恢复到本机。已掌握 '+s.known.length+' 个词，错词 '+s.missed.length+' 个。当前是第 '+s.wk+' 周第 '+s.dy+' 天。';
  }catch(e){status.textContent=e.message?.startsWith('请从')?e.message:'恢复未完成。请重新打开专属链接，或在「进度与同步」导入原 JSON 文件。'}
  resume.hidden=false;

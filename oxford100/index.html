@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><!-- FULL_OXFORD_WEEKLY_V1 · OFFLINE_SW_V1 · SENT_BEATS_V1 · DAY36_V1 · GRAMMAR_DETAIL_V1 · GRAMMAR_VARIETY_V1 · AUDIT_FIX_V1 · AUDIT_FIX_V2 · words only + 19 grammar points · 2383 words · 8 weeks · TOUHOU_SPELLCARD_V2 · SCROLL_PIN_V1 --><head><meta charset="UTF-8"/>
+<html lang="zh-CN"><!-- FULL_OXFORD_WEEKLY_V1 · OFFLINE_SW_V1 · SENT_BEATS_V1 · DAY36_V1 · GRAMMAR_DETAIL_V1 · GRAMMAR_VARIETY_V1 · AUDIT_FIX_V1 · AUDIT_FIX_V2 · words only + 19 grammar points · 2383 words · 8 weeks · TOUHOU_SPELLCARD_V2 · SCROLL_PIN_V1 --><head><script>function openResume(){if(/^#resume=[a-f0-9]{64}$/i.test(location.hash)){location.replace('restore.html?continue=1#'+location.hash.slice(8))}}openResume();window.addEventListener('hashchange',openResume)</script><meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
@@ -924,11 +924,12 @@ button,.chip,.tabs button,.mini,.spk,.hintbtn,.b-sub,.b-fuz,.b-no,.b-next,.beat-
 </style>
 <script defer src="jessica_audio.js?v=1"></script>
 <script defer src="jessica_w1.js?v=1"></script>
-<style>#fb.bad,#fb.ok{font-weight:800!important;font-size:1.15rem!important;padding:.7rem!important;border:2px solid currentColor;border-radius:4px}#fb.bad{background:#ffe5df!important;color:#8b2014!important}#fb.ok{background:#ddf8e7!important;color:#145436!important}.lesson-link{font-weight:700;color:var(--accent);white-space:nowrap}#resumeActions{padding:.5rem 0}#resumeActions button{min-height:44px}</style></head><body>
+<style>#fb.bad,#fb.ok{font-weight:800!important;font-size:1.15rem!important;padding:.7rem!important;border:2px solid currentColor;border-radius:4px}#fb.bad{background:#ffe5df!important;color:#8b2014!important}#fb.ok{background:#ddf8e7!important;color:#145436!important}.lesson-link{font-weight:700;color:var(--accent);white-space:nowrap}#resumeActions{padding:.5rem 0}#resumeActions button{min-height:44px}.theme-field{margin:14px 0 6px}.theme-field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--muted)}.theme-field select{appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='m2 1 5 5 5-5' fill='none' stroke='%239a3738' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--border);border-radius:4px;width:100%;min-height:46px;padding:8px 32px 8px 12px;color:var(--ink);font:600 16px/1.4 system-ui}.learning-total{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;font-size:13px;color:#5e605e}.learning-total a{color:var(--accent);padding:6px 0}#resumeActions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0 8px}#resumeActions button{margin:0!important;width:100%!important;max-width:none!important;min-height:46px!important;font-size:16px!important;font-weight:750!important;border-radius:4px!important}#resumeActions .b-fuz{color:#863337!important;border:1px solid #b07976!important;background:#fffefa!important}.study-sheet{border-top:2px solid #a5bbc1!important}.sheet-kicker i{box-shadow:5px 0 0 #b7ced1}.session-heading{min-height:60px}.theme-field select:focus-visible{outline:2px solid #994344}@media(max-width:899px){.session-panel::before{right:92px;top:1px;width:55px;height:59px}.session-heading h2{max-width:calc(100vw - 210px)}}.tap-glyph{position:fixed;z-index:40;pointer-events:none;color:#9a4546;font:700 16px Georgia;animation:tapRise .38s ease-out forwards}@keyframes tapRise{to{opacity:0;transform:translateY(-16px) scale(.65)}}@media(prefers-reduced-motion:reduce){.tap-glyph{display:none}}
+</style></head><body>
 <div class="wrap">
 <header class="app-header">
  <a class="brand" href="#" aria-label="红白词笺首页"><span class="brand-mark" aria-hidden="true"><i></i></span><span><h1>红白词笺</h1><span class="brand-caption">牛津词汇 · A1—B1</span></span></a>
- <div class="header-meta"><a class="lesson-link" href="listening.html">听力样课 ↗</a><span class="edition">日积一词，纸上生花</span><span class="save" id="save" role="status">已保存到本机</span></div>
+ <div class="header-meta"><a class="lesson-link" href="listening.html">听力课程 ↗</a><span class="edition">日积一词，纸上生花</span><span class="save" id="save" role="status">已保存到本机</span></div>
 </header>
 <div class="top"><nav class="tabs" id="tabs" aria-label="学习导航"></nav></div>
 <div class="phase" id="restore" style="color:#3d6b4f"></div>
@@ -938,6 +939,8 @@ button,.chip,.tabs button,.mini,.spk,.hintbtn,.b-sub,.b-fuz,.b-no,.b-next,.beat-
   <div class="session-heading"><div><span class="eyebrow">今日修习</span><h2 id="sessionTitle">第1周 · 第1天</h2></div><button class="session-toggle" id="sessionToggle" type="button" aria-expanded="false" aria-controls="sessionControls">切换日课 <span aria-hidden="true">⌄</span></button></div>
   <div class="session-stats"><span><b id="cDone">0/36</b> 已完成</span><span>剩余 <b id="cLeft">36</b></span><button id="quickReview" type="button">到期复习 <b id="cRep">0</b> <span aria-hidden="true">↗</span></button></div>
   <div class="progress"><i id="bar"></i></div>
+  <div class="theme-field"><label for="wordGroup">按主题词组学</label><select id="wordGroup"></select></div>
+  <div class="learning-total"><span id="lifetime"></span><a id="resumeBackup" href="https://oxford-road-lesson-717f.fabulousguppy1.chatgpt.site/github-resume.html">找回我的进度</a></div>
   <div id="sessionControls" class="session-controls" hidden>
    <div class="control-label">选择学习周</div><div class="chips" id="wkChips"></div>
    <div class="control-label">选择日课</div><div class="chips" id="dyChips"></div>
@@ -966,7 +969,7 @@ button,.chip,.tabs button,.mini,.spk,.hintbtn,.b-sub,.b-fuz,.b-no,.b-next,.beat-
    <div class="uncertain-actions"><span>暂时没想起来？</span><button type="button" class="b-fuz" id="bFuz">有点模糊</button><button type="button" class="b-no" id="bNo">还不认识</button></div>
   </div>
   <div id="recogArea" style="display:none"><p class="recog-prompt">心里想一遍意思，再选择熟悉程度。</p><div class="row"><button type="button" class="b-sub" id="rKnow">认识</button><button type="button" class="b-fuz" id="rFuz">模糊</button><button type="button" class="b-no" id="rNo">不认识</button></div></div>
-  <div class="fb" id="fb" role="status" aria-live="polite"></div><div id="resumeActions" hidden><button type="button" class="b-next" onclick="next()">下一个词 →</button> <button type="button" class="b-fuz" onclick="ST.sentOn=true;save();renderAll();document.getElementById('sentArea').scrollIntoView({block:'start'})">单词练习</button></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div><div id="resumeActions" hidden><button type="button" class="b-fuz" onclick="ST.sentOn=true;save();renderAll();document.getElementById('sentArea').scrollIntoView({block:'start'})"><span aria-hidden="true">✎</span> 单词练习</button><button type="button" class="b-next" onclick="next()">下一个词 →</button></div>
   <div class="ex" id="ex"><div class="section-label">读一句，记住用法</div><div class="sent"><span class="e" id="exEn"></span><div class="example-speakers"><button type="button" class="mini" id="spEx" aria-label="朗读例句"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><button type="button" class="mini" id="spExS" aria-label="慢速朗读例句">慢</button></div></div><div class="c" id="exZh"></div></div>
   <div class="fam" id="famBox" style="display:none"></div>
  </section>
@@ -1041,6 +1044,49 @@ function tpName(t){const x=TOPICS[t];return x?x[1]+" "+x[2]:"";}
 /* ---------- 状态（沿用原 key：oxford100_v1，旧进度按词 id 保留：原 200 词仍是 id 0–199） ---------- */
 const KEY="oxford100_v1",SKEY="oxford100_sentences_v1",EKEY="oxford100_essays_v1",MKEY="oxford100_modules_v1",DRAFT_KEY="oxford100_sent_draft_v1";
 const REP_FUZZY=1,REP_NO=2;const PLAN_V=2,DAY_N=36;
+// 子组只引用原词表里的稳定编号，主题和日课共享同一份掌握记录。
+const focusGroups=[
+ [4,'房间与家具','house flat room kitchen bathroom bedroom bed desk chair table shelf cupboard sofa furniture apartment lamp'],
+ [4,'家务与日用品','clean wash washing soap brush towel bin rubbish dust tidy iron sheet'],
+ [5,'衣服和鞋子','shirt trousers dress jacket shoe boot coat jeans pants skirt sock sweater t-shirt uniform'],
+ [5,'配饰与穿搭','belt cap hat glove jewellery ring tie pocket wear dressed style fashionable'],
+ [6,'颜色','red blue white black brown green grey pink purple yellow silver gold pale dark'],
+ [6,'形状与触感','circle round square shape smooth rough soft solid shiny'],
+ [3,'点餐与饮品','water tea coffee milk juice soup bread rice chicken fish menu order lunch breakfast dinner'],
+ [14,'乘车出发','bus train ticket station taxi car plane airport journey travel trip drive ride'],
+ [9,'天气','rain rainy sun sunny snow wind windy cloud cloudy weather storm'],
+ [11,'学校日常','school class lesson book textbook homework test exam study teacher student classroom'],
+ [17,'音乐与电影','music concert film cinema guitar piano song camera radio programme']
+];
+const topicOptions=new Map();
+TOPICS.forEach((t,i)=>topicOptions.set('all-'+i,{tp:i,name:t[2],ids:W.filter(w=>w.tp===i).map(w=>w.id)}));
+focusGroups.forEach(([tp,name,list],i)=>{
+ const members=new Set(list.split(' '));
+ const ids=W.filter(w=>w.tp===tp&&members.has(w.en)).map(w=>w.id);
+ if(ids.length)topicOptions.set('sub-'+i,{tp,name,ids});
+});
+function chosenGroup(s){return topicOptions.get(s.wordGroup)}
+function drawTopicSelect(){
+ const sel=$('wordGroup');if(!sel.options.length){
+  sel.add(new Option('按当前日课练习',''));
+  TOPICS.forEach((t,i)=>{
+   const group=document.createElement('optgroup');group.label=t[1]+' '+t[2];
+   for(const [key,obj] of topicOptions)if(obj.tp===i)group.append(new Option('',key));
+   sel.append(group);
+  });
+ }
+ for(const opt of sel.options){const g=topicOptions.get(opt.value);if(!g)continue;
+  opt.textContent=(opt.value.startsWith('all-')?TOPICS[g.tp][1]+' 全部 ':'　')+g.name+' · '+g.ids.filter(isKnown).length+'/'+g.ids.length+' 词';
+ }
+ sel.value=ST.sess==='topic'||ST.sess==='topic-retest'?ST.wordGroup:'';
+ $('lifetime').textContent='已掌握 '+ST.known.length+' 词 · 错词本 '+ST.missed.length+' 词';
+}
+$('wordGroup').onchange=e=>{
+ const k=e.target.value;
+ if(!topicOptions.has(k)){startDay(ST.wk,ST.dy);return}
+ ST.sess='topic';ST.wordGroup=k;ST.answerDraft=null;buildQueue();save();renderAll();
+};
+
 const TABS=[["words","单词修习"],["gram","语法研习"],["plan","学习计划"],["mem","进度与备份"]];
 function defState(){return {theme:"全部",tab:"words",voice:"",auto:false,reps:{},known:[],missed:[],queue:[],round:"first",revealed:false,pending:null,sentOn:false,hint:false,lastFb:null,log:[],srs:{},wt:{},resetAt:0,updated:0,wk:1,dy:1,sess:"day",mode:"spell"};}
 let ST=defState();
@@ -1051,7 +1097,8 @@ function mergeState(o){const d=defState();if(!o||typeof o!=="object")return d;co
  if(!TABS.some(t=>t[0]===r.tab))r.tab="words";
  if(!Array.isArray(r.log))r.log=[];if(r.log.length>500)r.log=r.log.slice(-500);
  if(!(r.wk>=1&&r.wk<=NWEEK))r.wk=1;if(!weekDays(r.wk).includes(r.dy))r.dy=weekDays(r.wk)[0]||1;
- if(!["day","week","review","retest"].includes(r.sess))r.sess="day";
+ if(!["day","week","review","retest","topic","topic-retest"].includes(r.sess))r.sess="day";
+ if(r.sess.startsWith("topic")&&!chosenGroup(r))r.sess="day";
  if(r.mode!=="recog")r.mode="spell";
  if(!r.srs||typeof r.srs!=="object")r.srs={};
  if(!Array.isArray(r.navHist))r.navHist=[];
@@ -1074,8 +1121,8 @@ let _ksA=null,_ksL=-1,_ksS=new Set();function KS(){if(_ksA!==ST.known||_ksL!==ST
 function isKnown(i){return KS().has(i);}
 function MS(){return new Set(ST.missed);}
 /* Recovery keeps the answered current card; completed cards elsewhere never re-enter accidentally. */
-function normalizeQueue(preserveCurrent){const head=ST.queue[0],allowed=new Set(sessIds());
- ST.queue=[...new Set(ST.queue)].filter(i=>((preserveCurrent&&i===head&&ST.revealed)||(allowed.has(i)&&(ST.sess==="review"||ST.sess==="retest"||!isKnown(i)||(ST.reps[i]||0)>0))));
+function normalizeQueue(preserveCurrent){const head=ST.queue[0],allowed=new Set(ST.sess==="review"?ST.queue.filter(i=>Number.isInteger(i)&&W[i]):sessIds());
+ ST.queue=[...new Set(ST.queue)].filter(i=>((preserveCurrent&&i===head&&ST.revealed)||(allowed.has(i)&&(ST.sess==="review"||ST.sess==="retest"||ST.sess==="topic-retest"||!isKnown(i)||(ST.reps[i]||0)>0))));
  if(ST.queue[0]!==head){ST.revealed=false;ST.pending=null;ST.sentOn=false;ST.lastFb=null;sentReset();}}
 function load(){let o=null,raw=null;try{raw=localStorage.getItem(KEY);if(raw){o=JSON.parse(raw);if(!o||typeof o!=="object"||Array.isArray(o)||(o.known&&!Array.isArray(o.known))||(o.queue&&!Array.isArray(o.queue)))throw new Error("invalid state");}}catch(e){LOAD_CORRUPT=true;saveWarn("无法读取本机进度：原记录没有覆盖。当前学习暂未保存，请导出备份并检查存储权限。");}
  const fresh=!o||!(o.planV>=1);ST=mergeState(o);
@@ -1106,8 +1153,8 @@ let DUE_CACHE=null;
 function srsDueIds(){if(DUE_CACHE)return DUE_CACHE.slice();const now=Date.now();const res=Object.keys(ST.srs).map(Number).filter(i=>i>=0&&i<W.length).filter(i=>{const r=ST.srs[i];return r&&r.reviews&&r.nextDue&&r.nextDue<=now;}).sort((a,b)=>(ST.srs[a].nextDue||0)-(ST.srs[b].nextDue||0));DUE_CACHE=res;setTimeout(()=>{DUE_CACHE=null;},0);return res.slice();}
 
 /* ---------- 队列 ---------- */
-function sessIds(){if(ST.sess==="review")return srsDueIds().slice(0,50);if(ST.sess==="week")return WEEKS[ST.wk].slice();if(ST.sess==="retest"){const m=MS();return dayIds(ST.wk,ST.dy).filter(i=>m.has(i));}return dayIds(ST.wk,ST.dy);}
-function buildQueue(){const ids=(ST.sess==="review"||ST.sess==="retest")?sessIds():sessIds().filter(i=>!isKnown(i));
+function sessIds(){if(ST.sess==="topic")return chosenGroup(ST).ids;if(ST.sess==="topic-retest"){const m=MS();return chosenGroup(ST).ids.filter(i=>m.has(i));}if(ST.sess==="review")return srsDueIds().slice(0,50);if(ST.sess==="week")return WEEKS[ST.wk].slice();if(ST.sess==="retest"){const m=MS();return dayIds(ST.wk,ST.dy).filter(i=>m.has(i));}return dayIds(ST.wk,ST.dy);}
+function buildQueue(){const ids=(ST.sess==="review"||ST.sess==="retest"||ST.sess==="topic-retest")?sessIds():sessIds().filter(i=>!isKnown(i));
  const by={};ids.forEach(i=>{(by[W[i].tp]=by[W[i].tp]||[]).push(i);});
  ST.queue=ST.sess==="review"?ids:Object.keys(by).map(Number).sort((a,b)=>a-b).flatMap(t=>shuffle(by[t]));
  ST.sessTotal=ids.length;ST.round="first";ST.sentOn=false;ST.revealed=false;ST.pending=null;ST.hint=false;ST.lastFb=null;ST.navHist=[];}
@@ -1153,13 +1200,13 @@ const normLoose=s=>norm(s).replace(/['\-\s]/g,"");
 function maskWord(en){return en.split("").map((c,i)=>/[a-z]/i.test(c)?(i===0||en[i-1]===" "||en[i-1]==="-"?c:"_"):c).join(" ");}
 
 /* ---------- 学单词 ---------- */
-function sessLabel(){if(ST.sess==="review")return "🔁 到期复习";if(ST.sess==="retest")return "🔁 第"+ST.wk+"周 · 第"+ST.dy+"天 · 复测错词";if(ST.sess==="week")return "📅 第"+ST.wk+"周 · 全部";return "📅 第"+ST.wk+"周 · 第"+ST.dy+"天";}
+function sessLabel(){if(ST.sess.startsWith("topic"))return chosenGroup(ST).name+(ST.sess==="topic-retest"?" · 错词复测":"");if(ST.sess==="review")return "🔁 到期复习";if(ST.sess==="retest")return "🔁 第"+ST.wk+"周 · 第"+ST.dy+"天 · 复测错词";if(ST.sess==="week")return "📅 第"+ST.wk+"周 · 全部";return "📅 第"+ST.wk+"周 · 第"+ST.dy+"天";}
 function renderWeekChips(){const box=$("wkChips");let h="";for(let k=1;k<=NWEEK;k++){const ids=WEEKS[k];const kn=ids.filter(i=>isKnown(i)).length;h+='<button type="button" class="chip'+(ST.wk===k&&ST.sess!=="review"?" on":"")+'" data-wk="'+k+'">第'+k+'周 <span class="cn">'+kn+"/"+ids.length+"</span></button>";}
  box.innerHTML=h;box.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{const k=+b.dataset.wk;const ds=weekDays(k);const firstLeft=ds.find(d=>dayIds(k,d).some(i=>!isKnown(i)))||ds[0];startDay(k,firstLeft);});
  const db=$("dyChips");const ds=weekDays(ST.wk);db.innerHTML=ds.map(d=>{const ids=dayIds(ST.wk,d);const kn=ids.filter(i=>isKnown(i)).length;return '<button type="button" class="chip day'+(ST.dy===d&&ST.sess==="day"?" on":"")+'" data-dy="'+d+'">第'+d+'天 <span class="cn">'+kn+"/"+ids.length+"</span></button>";}).join("")+(srsDueIds().length?'<button type="button" class="chip rev'+(ST.sess==="review"?" on":"")+'" id="revChip">🔁 复习 <span class="cn">'+srsDueIds().length+"</span></button>":"");
  db.querySelectorAll("[data-dy]").forEach(b=>b.onclick=()=>startDay(ST.wk,+b.dataset.dy));const rc=$("revChip");if(rc)rc.onclick=startReview;
  const tps=topicsOf(sessIds());$("dayTopics").innerHTML=ST.sess==="review"?"按到期先后复习，最多 50 词":"本组主题："+tps.map(([t,c])=>esc(tpName(t))+" "+c).join(" · ");}
-function renderWords(){renderWeekChips();
+function renderWords(){renderWeekChips();drawTopicSelect();
  const w=cur();const ids=sessIds();const kn=ST.sess==="review"?(ST.sessTotal||0)-new Set(ST.queue).size+(ST.revealed&&ST.pending==="done"?1:0):ids.filter(i=>isKnown(i)).length;const tot=ST.sess==="review"?(ST.sessTotal||0):ids.length;
  $("cLeft").textContent=Math.max(0,new Set(ST.queue).size-(ST.revealed&&ST.pending==="done"?1:0));$("cDone").textContent=kn+"/"+tot;$("cRep").textContent=srsDueIds().length;
  $("bar").style.width=(tot?kn/tot*100:0)+"%";$("phase").textContent=sessLabel()+" · "+(ST.mode==="recog"?"👀 看英文认中文":"✍️ 看中文拼英文");
@@ -1276,6 +1323,11 @@ function renderMem(){const P=$("p-mem");const tot=W.length;const kn=ST.known.len
  const ll=$("legacyLink");if(ll)ll.onclick=e=>{if(isOffline()){e.preventDefault();alert("旧版没有离线功能，现在离线打不开。联网后再试。");}};}
 $("fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const st=o.state||o;if(!st||typeof st!=="object"||!Array.isArray(st.known))throw new Error("bad");
   if(!confirm("导入的进度会和本机进度合并（每个词取较新的记录），不会直接覆盖。继续？")){e.target.value="";return;}
+  const takePosition=!(ST.resetAt>st.updated)&&!Object.values(ST.wt||{}).some(t=>t>st.updated)&&Array.isArray(st.queue)&&st.planV===PLAN_V;
+  const mergedLog=new Map([...(st.log||[]),...(ST.log||[])].map(entry=>[JSON.stringify(entry),entry]));
+  ST.log=[...mergedLog.values()].sort((a,b)=>a[0]-b[0]).slice(-500);
+  ST.sentenceStages={...(st.sentenceStages||{}),...(ST.sentenceStages||{})};
+  if(takePosition)for(const k of ["wk","dy","sess","mode","queue","sessTotal","wordGroup","revealed","pending","lastFb","sentOn","answerDraft","hint","twistDraft"])if(st[k]!==undefined)ST[k]=st[k];
   syncApplyPack({app:"oxford100_v1",updated:st.updated||0,state:st,sentences:o.sentences,essays:o.essays,modules:o.modules},{keepPos:true});if(o.course19&&window.Course19)Course19.importState(o.course19);save();renderAll();$("restore").textContent="✅ 已导入并合并进度";}catch(err){alert("文件格式不对，导入失败");}e.target.value="";};r.readAsText(f);};
 
 /* ---------- 顶部 / 总渲染 ---------- */
@@ -1293,7 +1345,7 @@ $("bNext").onclick=next;$("bPrev").onclick=prev;
 $("ans").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doSubmit();}});
 $("sp").onclick=()=>{const w=cur();if(w)speakWord(w.en);};$("spSlow").onclick=()=>{const w=cur();if(w)speakWord(w.en,true);};
 $("spEx").onclick=()=>{const w=cur();if(w&&w.exEn)speakSent(w.exEn);};$("spExS").onclick=()=>{const w=cur();if(w&&w.exEn)speakSent(w.exEn,true);};
-$("bRetest").onclick=()=>{ST.sess="retest";buildQueue();save();renderAll();};
+$("bRetest").onclick=()=>{ST.sess=ST.sess.startsWith("topic")?"topic-retest":"retest";buildQueue();save();renderAll();};
 $("bNextDay").onclick=()=>{if($("bNextDay").dataset.rev==="1"){startReview();return;}const nx=nextDay();if(nx)startDay(nx[0],nx[1]);};
 $("bRestart").onclick=()=>{const ids=sessIds();const S=new Set(ids);ST.known=ST.known.filter(i=>!S.has(i));ids.forEach(touch);buildQueue();save();renderAll();};
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(ST.mode===b.dataset.mode)return;ST.mode=b.dataset.mode;ST.hint=false;save({silent:true});renderAll();const w=cur();if(w&&ST.mode==="recog")speakWord(w.en);});
@@ -1369,11 +1421,11 @@ function syncMergeWords(L,C){L=L||{};C=C||{};var ids={},add=function(o){if(!o)re
   if(!cHas){useL=true;}else if(!lHas){useC=true;}
   else if(tl||tc){if(tc>tl)useC=true;else useL=true;}
   else{/* 两边都没时间：并集 */
-   var kn=LK[i]||CK[i];if(kn)out.known.push(i);else if(LM[i]||CM[i])out.missed.push(i);
+   var kn=LK[i]||CK[i];if(kn)out.known.push(i);if(LM[i]||CM[i])out.missed.push(i);
    var rp=Math.max(+(L.reps&&L.reps[i])||0,+(C.reps&&C.reps[i])||0);if(rp)out.reps[i]=rp;
    var sr=(L.srs&&L.srs[i])||(C.srs&&C.srs[i]);if(sr)out.srs[i]=sr;continue;}
   var S=useC?C:L,K=useC?CK:LK,M=useC?CM:LM,O=useC?L:C;
-  if(K[i])out.known.push(i);else if(M[i])out.missed.push(i);
+  if(K[i])out.known.push(i);if(M[i])out.missed.push(i);
   if(S.reps&&S.reps[i]!=null)out.reps[i]=S.reps[i];
   var s1=(S.srs&&S.srs[i])||(O.srs&&O.srs[i]);if(s1)out.srs[i]=s1;
   var t=Math.max(tl,tc);if(t)out.wt[i]=t;}
@@ -3042,7 +3094,7 @@ function gmMix(P){if(!GM.mix||!GM.mix.q||!GM.mix.q.length)gmMixBuild();var M=GM.
 (function(){
  function clean(s){return String(s||'').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27FF\uFE0F]/gu,'').trim();}
  window.refreshStudioUI=function(){
-  const title=document.getElementById('sessionTitle');if(title)title.textContent=ST.sess==='review'?'到期复习':(ST.sess==='week'?'第'+ST.wk+'周 · 整周修习':'第'+ST.wk+'周 · 第'+ST.dy+'天');
+  const title=document.getElementById('sessionTitle');if(title)title.textContent=ST.sess.startsWith('topic')?sessLabel():ST.sess==='review'?'到期复习':(ST.sess==='week'?'第'+ST.wk+'周 · 整周修习':'第'+ST.wk+'周 · 第'+ST.dy+'天');
   const pos=document.getElementById('pos');if(pos)pos.textContent=pos.textContent.replace('词性 · ','');
   const zh=document.getElementById('zh');if(zh)zh.classList.toggle('long',(zh.textContent||'').length>10);
   const hint=document.getElementById('think');if(hint){hint.classList.toggle('is-hint',!!ST.hint);if(ST.hint)hint.textContent=clean(hint.textContent);}
@@ -3146,4 +3198,4 @@ try{setTimeout(safetyNudge,800);}catch(e){}
 try{swInit();}catch(e){}
 
 </script>
-</body></html>
+<script>document.addEventListener('pointerup',e=>{if(!e.target.closest('#resumeActions button,.session-toggle'))return;const mark=document.createElement('i');mark.className='tap-glyph';mark.setAttribute('aria-hidden','true');mark.textContent='✦';mark.style.left=e.clientX+'px';mark.style.top=(e.clientY-12)+'px';document.body.append(mark);setTimeout(()=>mark.remove(),400)});</script></body></html>
