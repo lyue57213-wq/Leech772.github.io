@@ -924,11 +924,11 @@ button,.chip,.tabs button,.mini,.spk,.hintbtn,.b-sub,.b-fuz,.b-no,.b-next,.beat-
 </style>
 <script defer src="jessica_audio.js?v=1"></script>
 <script defer src="jessica_w1.js?v=1"></script>
-</head><body>
+<style>#fb.bad,#fb.ok{font-weight:800!important;font-size:1.15rem!important;padding:.7rem!important;border:2px solid currentColor;border-radius:4px}#fb.bad{background:#ffe5df!important;color:#8b2014!important}#fb.ok{background:#ddf8e7!important;color:#145436!important}.lesson-link{font-weight:700;color:var(--accent);white-space:nowrap}#resumeActions{padding:.5rem 0}#resumeActions button{min-height:44px}</style></head><body>
 <div class="wrap">
 <header class="app-header">
  <a class="brand" href="#" aria-label="红白词笺首页"><span class="brand-mark" aria-hidden="true"><i></i></span><span><h1>红白词笺</h1><span class="brand-caption">牛津词汇 · A1—B1</span></span></a>
- <div class="header-meta"><span class="edition">日积一词，纸上生花</span><span class="save" id="save" role="status">已保存到本机</span></div>
+ <div class="header-meta"><a class="lesson-link" href="listening.html">听力样课 ↗</a><span class="edition">日积一词，纸上生花</span><span class="save" id="save" role="status">已保存到本机</span></div>
 </header>
 <div class="top"><nav class="tabs" id="tabs" aria-label="学习导航"></nav></div>
 <div class="phase" id="restore" style="color:#3d6b4f"></div>
@@ -966,7 +966,7 @@ button,.chip,.tabs button,.mini,.spk,.hintbtn,.b-sub,.b-fuz,.b-no,.b-next,.beat-
    <div class="uncertain-actions"><span>暂时没想起来？</span><button type="button" class="b-fuz" id="bFuz">有点模糊</button><button type="button" class="b-no" id="bNo">还不认识</button></div>
   </div>
   <div id="recogArea" style="display:none"><p class="recog-prompt">心里想一遍意思，再选择熟悉程度。</p><div class="row"><button type="button" class="b-sub" id="rKnow">认识</button><button type="button" class="b-fuz" id="rFuz">模糊</button><button type="button" class="b-no" id="rNo">不认识</button></div></div>
-  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div><div id="resumeActions" hidden><button type="button" class="b-next" onclick="next()">下一个词 →</button> <button type="button" class="b-fuz" onclick="ST.sentOn=true;save();renderAll();document.getElementById('sentArea').scrollIntoView({block:'start'})">单词练习</button></div>
   <div class="ex" id="ex"><div class="section-label">读一句，记住用法</div><div class="sent"><span class="e" id="exEn"></span><div class="example-speakers"><button type="button" class="mini" id="spEx" aria-label="朗读例句"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><button type="button" class="mini" id="spExS" aria-label="慢速朗读例句">慢</button></div></div><div class="c" id="exZh"></div></div>
   <div class="fam" id="famBox" style="display:none"></div>
  </section>
@@ -1164,7 +1164,7 @@ function renderWords(){renderWeekChips();
  $("cLeft").textContent=Math.max(0,new Set(ST.queue).size-(ST.revealed&&ST.pending==="done"?1:0));$("cDone").textContent=kn+"/"+tot;$("cRep").textContent=srsDueIds().length;
  $("bar").style.width=(tot?kn/tot*100:0)+"%";$("phase").textContent=sessLabel()+" · "+(ST.mode==="recog"?"👀 看英文认中文":"✍️ 看中文拼英文");
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===ST.mode));
- const has=!!w;$("done").classList.toggle("show",!has);["card","speakRow","navRow"].forEach(x=>$(x).style.display=has?"":"none");
+ const has=!!w;$("resumeActions").hidden=!has||!ST.revealed;$("done").classList.toggle("show",!has);["card","speakRow","navRow"].forEach(x=>$(x).style.display=has?"":"none");
  if(!has){["inputArea","recogArea","ex","famBox","fb","sentArea"].forEach(x=>{const e=$(x);if(e)e.style.display="none";});renderDone();return;}
  $("fb").style.display="";
  const rec=ST.mode==="recog",rev=!!ST.revealed;
@@ -1200,7 +1200,7 @@ function reveal(msg,cls){ST.revealed=true;ST.lastFb=[msg,cls];
  const y=(window.scrollY||window.pageYOffset||0);
  try{const a=$("ans");if(a)a.blur();}catch(e){}
  save();renderWords();const w=cur();if(w)speakWord(w.en);
- const pin=function(){try{window.scrollTo(0,y);}catch(e){}};
+ const pin=function(){try{const actions=$("resumeActions");if(actions.getBoundingClientRect().bottom>window.innerHeight||$("fb").getBoundingClientRect().top<0)actions.scrollIntoView({block:"center"});}catch(e){}};
  pin();try{requestAnimationFrame(function(){pin();requestAnimationFrame(pin);});}catch(e){pin();}}
 function markMiss(id,need){ST.reps[id]=Math.max(ST.reps[id]||0,need);if(!ST.missed.includes(id))ST.missed.push(id);ST.known=ST.known.filter(x=>x!==id);ST.pending="later";touch(id);}
 function logIt(en,r){ST.log.push([Date.now(),en,r]);if(ST.log.length>500)ST.log=ST.log.slice(-500);}
