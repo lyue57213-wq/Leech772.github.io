@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f4ee"/>
 
 
-<title>红白词笺 · 牛津词汇与19课语法</title><link rel="apple-touch-icon" sizes="180x180" href="icons/study-red-180.png"><link rel="icon" type="image/png" href="icons/study-red-192.png"><link rel="manifest" href="manifest.json">
+<title>红白词笺 · 牛津词汇与19课语法</title><link rel="apple-touch-icon" sizes="180x180" href="icons/study-red-180.png?v=ying"><link rel="icon" type="image/png" href="icons/study-red-192.png?v=ying"><link rel="manifest" href="manifest.json">
 <style>
 :root{
   /* ANIMUS_AC2_TOKEN: animus-ac2-light-glass-v4-qchars-hd */
@@ -1211,7 +1211,7 @@ function gotRight(w,extra){touch(w.id);const n=ST.reps[w.id]||0;let msg;
 
 function doSubmit(){const w=cur();if(!w||ST.revealed)return;const raw=$("ans").value;const v=norm(raw);if(!v){$("ans").focus();return;}
  const right=v===norm(w.en)||normLoose(raw)===normLoose(w.en);
-ST.sentOn=!!right;
+ST.sentOn=false;
  if(right)gotRight(w,/'/.test(w.en)&&!/'/.test(norm(raw))?"（注意「"+w.en+"」带撇号）":"");
  else{markMiss(w.id,REP_NO);srsApply(w.id,"wrong");logIt(w.en,"wrong");reveal("❌ 拼错了，正确是 "+w.en+"（你写的："+raw+"），稍后要再拼对 "+REP_NO+" 次","bad");}}
 function doFuzzy(){const w=cur();if(!w||ST.revealed)return;markMiss(w.id,REP_FUZZY);srsApply(w.id,"fuzzy");logIt(w.en,"fuzzy");reveal("🟡 模糊：看清 "+w.en+"，跟读一遍，稍后再答对 "+REP_FUZZY+" 次","mid");}
@@ -2200,7 +2200,7 @@ function beatTryUnlockFrom(level,sent,w){const ok=level!=="bad";
  else if(was==="3"&&level==="good")sMsg("✅ 第2拍很好，继续第3拍加戏吧。");
  return true;}
 function renderSentence(){const box=$("sentArea");if(!box)return;const w=sCurWord();const ws=ST;
- const show=!!(w&&ws&&ws.revealed&&ws.sentOn&&ST.mode!=="recog");box.style.display=show?"":"none";if(!show)return;
+ const show=!!(w&&ws&&ws.revealed&&ws.sentOn);box.style.display=show?"":"none";if(!show)return;
  if(box.dataset.word===w.en)return;box.dataset.word=w.en;box.dataset.beat2Level="";box.dataset.beat3Level="";
  $("sentTitle").textContent="第2拍 · 情景一句 · 「"+w.en+"」";
  const hint=$("beat2Hint");if(hint)hint.textContent="顺着例句编一句真事（换人/地点/时间都行）。带上「"+w.en+"」更贴本课，但不强制；语法要对，别跑题。";
