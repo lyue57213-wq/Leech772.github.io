@@ -1,0 +1,19 @@
+{
+  "deepseek": {
+    "name": "DeepSeek",
+    "default": "deepseek-flash",
+    "base": "https://api.deepseek.com",
+    "keys": "https://platform.deepseek.com/api_keys"
+  },
+  "openai": {
+    "name": "OpenAI · GPT",
+    "default": "gpt-5.4-mini",
+    "base": "https://api.openai.com/v1",
+    "kind": "responses",
+    "keys": "https://platform.openai.com/api-keys"
+  },
+  "custom": {
+    "name": "自定义 · OpenAI 兼容接口",
+    "default": ""
+  }
+}

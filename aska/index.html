@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff3e4">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<title>ASKA · 二号机通话室</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><img src="./icon.svg" alt="" width="40" height="40"><div>ASKA<small>二号机通话室</small></div></div>
+    <button class="connection" id="open-settings" type="button"><i></i><span id="connection-label">连接 AI</span></button>
+  </header>
+  <section class="signal" aria-labelledby="character">
+    <div class="signal-content">
+      <p class="eyebrow">EVA-02 <span>／</span> VOICE CHANNEL</p>
+      <h1 id="character">明日香</h1>
+      <p lang="en" class="pilot-name">ASUKA LANGLEY</p>
+      <button id="open-voice" type="button" class="voice-badge">日语声线设置</button>
+    </div>
+    <div class="unit" aria-hidden="true"><span>02</span><img class="pilot-avatar" src="./aska-avatar.png" width="116" height="116" alt=""><div class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+  </section>
+  <section class="chat" aria-labelledby="record-title">
+    <div class="chat-header"><h2 id="record-title">通话记录</h2><button id="clear" type="button">清空</button></div>
+    <div class="messages" id="messages" role="log" aria-live="polite"></div>
+    <div class="empty" id="empty">
+      <p lang="ja">「何か話したいこと、ある？」</p><p>有话想跟我说吗？</p>
+      <button id="demo" type="button">试听日语角色声线</button>
+    </div>
+  </section>
+  <footer class="controls">
+    <section id="captions" class="captions" aria-label="三语字幕" hidden>
+      <div class="caption-bar">
+        <div class="caption-state"><i></i><span data-play-state></span></div>
+        <span class="cue-count" data-cue-count></span>
+        <button id="caption-action" type="button">停止</button>
+      </div>
+      <div class="caption-content">
+        <div class="caption-row" data-caption="japanese"><span aria-hidden="true">JP</span><p lang="ja"></p></div>
+        <div class="caption-row" data-caption="chinese"><span aria-hidden="true">中</span><p lang="zh-CN"></p></div>
+        <div class="caption-row" data-caption="english"><span aria-hidden="true">EN</span><p lang="en"></p></div>
+      </div>
+      <progress max="1" value="0" aria-label="语音播放进度"></progress>
+    </section>
+    <form id="composer">
+      <label class="sr-only" for="message">输入消息</label>
+      <input id="message" type="text" autocomplete="off" maxlength="1600" placeholder="用中文说点什么…" enterkeyhint="send">
+      <button id="send" class="send" type="submit">发送</button>
+    </form>
+    <div class="voice-controls">
+      <button id="record" class="record" type="button" aria-label="开始录音"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+      <div><p id="status" role="status">点麦克风说中文，日语回复配三语字幕</p><span>AI 合成语音 · EVA 非官方同人</span></div>
+    </div>
+  </footer>
+</main>
+<dialog id="settings">
+  <div class="dialog-top"><h2>通话设置</h2><button id="close-settings" type="button" aria-label="关闭">×</button></div>
+  <div class="nav" aria-label="设置页面">
+    <button id="chat-tab" type="button" aria-pressed="true">AI 模型</button>
+    <button id="voice-tab" type="button" aria-pressed="false">声线和麦克风</button>
+  </div>
+  <form id="settings-form">
+    <label for="provider">AI 服务商</label>
+    <select id="provider"></select>
+    <div id="endpoint-row" class="field" hidden>
+      <label for="endpoint">自定义 Base URL</label>
+      <input id="endpoint" type="url" maxlength="240" placeholder="https://api.example.com/v1" spellcheck="false" autocapitalize="none">
+      <small>浏览器直接连接。接口须支持 HTTPS 和跨域请求（CORS）。</small>
+    </div>
+    <label for="model">模型 ID</label>
+    <input id="model" type="text" required maxlength="150" autocomplete="off" spellcheck="false" autocapitalize="none">
+    <label for="api-key">该服务商的 API 密钥</label>
+    <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="输入 API 密钥">
+    <div id="model-tools" class="field" hidden>
+      <button id="load-models" class="secondary" type="button">读取账号可用模型</button>
+      <div id="model-picker" class="field" hidden>
+        <label for="model-sort">排序</label>
+        <select id="model-sort"><option value="new">由新到旧</option><option value="old">由旧到新</option></select>
+        <label for="available-models">从列表选择模型</label>
+        <select id="available-models"></select>
+      </div>
+    </div>
+    <small id="key-help">密钥只在当前页面会话中保留。验证会发出一条简短的测试请求，可能产生 API 费用。</small>
+    <a id="keys-link" target="_blank" rel="noopener noreferrer" hidden>打开服务商密钥页面</a>
+    <label for="nickname">希望她怎么称呼你（选填）</label>
+    <input id="nickname" type="text" maxlength="40" autocomplete="off">
+    <button class="save" id="save-settings" type="submit">验证并连接</button>
+    <div id="connection-feedback" class="connection-feedback" hidden>
+      <p id="settings-status" class="settings-status" role="status"></p>
+      <div id="error-links" class="error-links" hidden>
+        <a id="billing-link" href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer" hidden>查看 API 账单</a>
+        <a id="limits-link" href="https://platform.openai.com/settings/organization/limits" target="_blank" rel="noopener noreferrer" hidden>查看 API 限额</a>
+      </div>
+    </div>
+    <button id="offline-install" class="secondary" type="button">保存本机入口</button>
+    <small id="offline-status" role="status"></small>
+  </form>
+  <form id="voice-form" hidden>
+    <small>这个版本提供系统日语朗读和 OpenAI 配音。可直接试听明日香同人语音样本。</small>
+    <label for="voice-source">日语声线</label>
+    <select id="voice-source">
+      <option value="openai">明快日语 · OpenAI 合成声线</option>
+      <option value="device">设备自带 · 系统日语朗读</option>
+    </select>
+    <div id="fish-row" class="field">
+      <label for="fish-key">Fish Audio API 密钥</label>
+      <input id="fish-key" type="password" autocomplete="off" spellcheck="false">
+      <div id="fish-reference-row" class="field">
+      <label for="voice-reference">Fish Audio 声线 ID</label>
+      <input id="voice-reference" type="text" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <small>默认是日语明日香同人声线。可试听原发布者的样本，也可以换成你自己的 Fish Audio 声线。</small>
+      <a href="https://fish.audio/m/a56d4039c92644dda9d2ac429d44c609/" target="_blank" rel="noopener noreferrer">打开同人声线样本</a>
+      </div>
+    </div>
+    <label for="asr-source">中文麦克风识别</label>
+    <select id="asr-source">
+      <option value="auto">自动 · 有语音密钥时优先用 API</option>
+      <option value="device">浏览器语音识别</option>
+      <option value="openai">OpenAI 语音识别</option>
+    </select>
+    <div id="openai-voice-row" class="field" hidden>
+      <label for="openai-voice-key">OpenAI 语音 API 密钥</label>
+      <input id="openai-voice-key" type="password" autocomplete="off" spellcheck="false">
+      <small>模型已用 OpenAI 时，可留空沿用同一把密钥。</small>
+    </div>
+    <div id="groq-voice-row" class="field" hidden>
+      <label for="groq-voice-key">Groq 语音 API 密钥</label>
+      <input id="groq-voice-key" type="password" autocomplete="off" spellcheck="false">
+      <small>模型已用 Groq 时，可留空沿用同一把密钥。</small>
+    </div>
+    <div class="voice-buttons">
+      <button id="voice-preview" class="secondary" type="button">试听所选声线</button>
+      <button class="save" type="submit">保存语音设置</button>
+    </div>
+    <p id="voice-status" class="settings-status" role="status"></p>
+  </form>
+</dialog>
+<script src="./app.js" type="module"></script>
+</body>
+</html>
