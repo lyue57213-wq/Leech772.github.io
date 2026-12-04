@@ -29,3 +29,28 @@
 .reader-live{color:#a21f1f;font-weight:650}.reader-live:empty{display:none}
 .reader-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:520px){.reader-paper h2{font-size:1.3rem}.reader-pages button{padding:8px 10px}.reader-paper .reader-question{padding-bottom:18px}}
+
+/* Keep lesson text in a single reading column. */
+#p-gram .reader-paper{
+  max-width:44rem;
+  font-size:1.0625rem;
+  font-weight:450;
+  line-height:1.9;
+}
+#p-gram .reader-top{max-width:44rem;margin-inline:auto}
+#p-gram .reader-heading,.reader-rule,#reader-exercises{padding-inline:clamp(12px,4vw,28px)}
+.reader-heading{padding-block:20px 10px;background:var(--paper);border-top:2px solid var(--accent)}
+#p-gram .reader-heading h2{font-size:clamp(1.5rem,4.8vw,1.875rem);font-weight:750;margin:0 0 12px;line-height:1.4}
+.reader-heading p{color:var(--muted)}
+.reader-outline{padding:8px clamp(12px,4vw,28px) 15px;background:var(--paper);border-bottom:1px solid var(--border)}
+#p-gram .reader-outline button{display:block;width:100%;min-height:44px;text-align:left;line-height:1.55;margin:5px 0}
+.reader-rule{padding-block:24px}
+.reader-rule h3,.reader-rule h4{color:var(--ink);margin:0 0 12px;font-weight:720}
+.reader-rule h4{margin-top:20px;font-size:1.05rem}
+.reader-rule p:last-child,.reader-example p:last-child{margin-bottom:0}
+.reader-example{margin-top:15px;padding:12px 15px;border-inline-start:3px solid var(--accent);background:var(--paper)}
+.reader-example p:first-child{font-size:1.13rem;line-height:1.55;font-weight:650;margin-bottom:5px}
+.reader-example p:last-child{font-size:.95rem;color:var(--muted)}
+#p-gram .reader-directory .reader-lesson{grid-template-columns:minmax(0,1fr);min-width:0;width:100%;white-space:normal}
+.reader-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+.reader-pages button{width:100%;min-width:0;padding-inline:5px}
