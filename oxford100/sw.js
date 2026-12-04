@@ -3,11 +3,11 @@
    - index.html：网络优先（3 秒超时），超时先用缓存、后台继续下载新版并提示刷新
    - 有道单词发音：第一次播放时顺手缓存（最多 300 个），之后离线也能播
    - legacy.html 及其资源不拦截，照常走网络 */
-const VERSION = "redwhite-v4-grammar-listen-sync";   // TOUHOU_SPELLCARD_V2 + SCROLL_PIN_V1
+const VERSION = "redwhite-dec04-grammar-50";   // TOUHOU_SPELLCARD_V2 + SCROLL_PIN_V1
 const CORE = "oxford100-core-" + VERSION;
 const AUDIO = "oxford100-yd-audio-v1";   // 发音缓存跨版本保留
 const MAX_AUDIO = 300;
-const PRECACHE = ["./icons/study-red-180.png", "./icons/study-red-192.png", "./icons/study-red-512.png", "./index.html", "./manifest.json", "./jessica_audio.js?v=1", "./jessica_w1.js?v=1", "./assets/qchars_hd/reimu.webp", "./listen/courses.js?v=2", "./listen/rei.webp"];
+const PRECACHE = ["./grammar-reader.css?v=dec04-50", "./icons/study-red-180.png", "./icons/study-red-192.png", "./icons/study-red-512.png", "./index.html", "./manifest.json", "./jessica_audio.js?v=1", "./jessica_w1.js?v=1", "./assets/qchars_hd/reimu.webp", "./listen/courses.js?v=2", "./listen/rei.webp"];
 const BASE = new URL("./", self.location).pathname;           // "/oxford100/"
 const INDEX_PATHS = [BASE, BASE + "index.html"];
 
