@@ -1150,7 +1150,7 @@ function tpName(t){const x=TOPICS[t];return x?x[1]+" "+x[2]:"";}
 
 /* ---------- 状态（沿用原 key：oxford100_v1，旧进度按词 id 保留：原 200 词仍是 id 0–199） ---------- */
 const KEY="oxford100_v1",SKEY="oxford100_sentences_v1",EKEY="oxford100_essays_v1",MKEY="oxford100_modules_v1",DRAFT_KEY="oxford100_sent_draft_v1";
-const REP_FUZZY=1,REP_NO=2;const PLAN_V=2,DAY_N=36;
+const REP_FUZZY=1,REP_NO=3;const PLAN_V=2,DAY_N=36;
 // 子组只引用原词表里的稳定编号，主题和日课共享同一份掌握记录。
 const focusGroups=[
  [4,'房间与家具','house flat room kitchen bathroom bedroom bed desk chair table shelf cupboard sofa furniture apartment lamp'],
@@ -1323,7 +1323,7 @@ function renderWords(){renderWeekChips();drawTopicSelect();
  $("fb").style.display="";
  const rec=ST.mode==="recog",rev=!!ST.revealed;
  $("unit").textContent=tpName(w.tp);$("lvTag").textContent=w.lv;$("wdTag").textContent="第"+w.wk+"周·第"+w.dy+"天";
- const n=ST.reps[w.id]||0;$("repTag").style.display=n?"":"none";$("repTag").textContent="还需答对 "+n+" 次";
+ const n=ST.reps[w.id]||0;$("repTag").style.display=n?"":"none";$("repTag").textContent="还需连续拼对 "+n+" 次";
  $("pos").textContent="词性 · "+w.pos;$("posTip").textContent=posTip(w.pos);
  $("zh").textContent=w.zh;$("en").textContent=w.en;$("phon").textContent=w.ph||"";
  $("zh").style.display=(!rec||rev)?"":"none";
@@ -1359,7 +1359,7 @@ function reveal(msg,cls){ST.revealed=true;ST.lastFb=[msg,cls];
 function markMiss(id,need){ST.reps[id]=Math.max(ST.reps[id]||0,need);if(!ST.missed.includes(id))ST.missed.push(id);ST.known=ST.known.filter(x=>x!==id);ST.pending="later";touch(id);}
 function logIt(en,r){ST.log.push([Date.now(),en,r]);if(ST.log.length>500)ST.log=ST.log.slice(-500);}
 function gotRight(w,extra){touch(w.id);const n=ST.reps[w.id]||0;let msg;
- if(n>1){ST.reps[w.id]=n-1;ST.pending="later";msg="这次答对了。之前答错过，还需回练 "+(n-1)+" 次"+(extra||"");}
+ if(n>1){ST.reps[w.id]=n-1;ST.pending="later";msg="这次答对了。还需连续拼对 "+(n-1)+" 次"+(extra||"");}
  else{delete ST.reps[w.id];ST.pending="done";if(!isKnown(w.id))ST.known.push(w.id);msg="答对了，已记入本组进度"+(extra||"");}
  srsApply(w.id,"ok");logIt(w.en,"ok");ST.answerDraft=null;reveal(msg,"ok");}
 
@@ -1367,10 +1367,12 @@ function doSubmit(){const w=cur();if(!w||ST.revealed)return;const raw=$("ans").v
  const right=v===norm(w.en)||normLoose(raw)===normLoose(w.en);
 ST.sentOn=false;
  if(right)gotRight(w,/'/.test(w.en)&&!/'/.test(norm(raw))?"（注意「"+w.en+"」带撇号）":"");
- else{markMiss(w.id,REP_NO);srsApply(w.id,"wrong");logIt(w.en,"wrong");reveal("❌ 拼错了，正确是 "+w.en+"（你写的："+raw+"），稍后要再拼对 "+REP_NO+" 次","bad");}}
+ else{markMiss(w.id,REP_NO);ST.reps[w.id]=REP_NO;srsApply(w.id,"wrong");logIt(w.en,"wrong");reveal("❌ 拼错了，正确是 "+w.en+"（你写的："+raw+"），需要重新连续拼对 "+REP_NO+" 次","bad");}}
 function doFuzzy(){const w=cur();if(!w||ST.revealed)return;markMiss(w.id,REP_FUZZY);srsApply(w.id,"fuzzy");logIt(w.en,"fuzzy");reveal("🟡 模糊：看清 "+w.en+"，跟读一遍，稍后再答对 "+REP_FUZZY+" 次","mid");}
 function doNo(){const w=cur();if(!w||ST.revealed)return;markMiss(w.id,REP_NO);srsApply(w.id,"wrong");logIt(w.en,"no");reveal("🔴 不会：记住 "+w.en+" = "+w.zh+"，稍后再答对 "+REP_NO+" 次","bad");}
-function doKnow(){const w=cur();if(!w||ST.revealed)return;ST.sentOn=false;gotRight(w,"");}
+function doKnow(){const w=cur();if(!w||ST.revealed)return;ST.sentOn=false;
+ if((ST.reps[w.id]||0)>0){ST.pending="later";reveal("已认出这个词。切换到拼写模式，还需连续拼对 "+ST.reps[w.id]+" 次才能通过","ok");return;}
+ gotRight(w,"");}
 function insertLater(id){const q=ST.queue;q.shift();const off=3+Math.floor(Math.random()*5);q.splice(Math.min(q.length,off),0,id);}
 function navSnap(){return JSON.parse(JSON.stringify({queue:ST.queue,known:ST.known,reps:ST.reps,missed:ST.missed,pending:ST.pending,revealed:ST.revealed,sentOn:!!ST.sentOn,hint:ST.hint,lastFb:ST.lastFb,sess:ST.sess,wk:ST.wk,dy:ST.dy}));}
 function navHas(){const h=ST.navHist;return Array.isArray(h)&&h.length>0&&h[h.length-1].sess===ST.sess&&h[h.length-1].wk===ST.wk&&h[h.length-1].dy===ST.dy;}

@@ -956,11 +956,10 @@ input#ans:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(1
 
 .e1b-home{display:block;text-align:center;font-size:.82rem;font-weight:650;color:var(--accent2)!important;text-decoration:none;margin:0 auto;padding:6px 12px;position:relative;z-index:2}
 </style>
-<script src="/Leech772.github.io/english1b/offline.js"></script>
 </head><body>
 <img class="char-deco left" id="charLeft" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
 <img class="char-deco right" id="charRight" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
-<a class="e1b-home" href="/Leech772.github.io/">🏠 打开四天整合版（原首页）</a>
+<a class="e1b-home" href="/">🏠 打开四天整合版（原首页）</a>
 
 <div class="wrap">
 <h1>英语1B基础模块 · 学习目录</h1>
@@ -1019,7 +1018,7 @@ function boot(){
   decorate();
   try{new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="childList"){later();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   document.addEventListener("click",later,true);
-  var packs=["/Leech772.github.io/oxford100/assets/qchars-pack-0.js?v=20261102hd","/Leech772.github.io/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
+  var packs=["/oxford100/assets/qchars-pack-0.js?v=20261102hd","/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
   setTimeout(function(){packs.forEach(function(src){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){decorate();};s.onerror=function(){};document.head.appendChild(s);});},300);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

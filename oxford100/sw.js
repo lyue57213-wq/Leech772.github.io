@@ -3,18 +3,29 @@
    - index.html：网络优先（3 秒超时），超时先用缓存、后台继续下载新版并提示刷新
    - 有道单词发音：第一次播放时顺手缓存（最多 300 个），之后离线也能播
    - legacy.html 及其资源不拦截，照常走网络 */
-const VERSION = "redwhite-dec04-grammar-layout";   // TOUHOU_SPELLCARD_V2 + SCROLL_PIN_V1
+const VERSION = "redwhite-dec05-offline-spell3";   // TOUHOU_SPELLCARD_V2 + SCROLL_PIN_V1
 const CORE = "oxford100-core-" + VERSION;
+const LISTEN = "oxford100-listening-audio-v1";
 const AUDIO = "oxford100-yd-audio-v1";   // 发音缓存跨版本保留
 const MAX_AUDIO = 300;
-const PRECACHE = ["./grammar-reader.css?v=dec04-layout", "./icons/study-red-180.png", "./icons/study-red-192.png", "./icons/study-red-512.png", "./index.html", "./manifest.json", "./jessica_audio.js?v=1", "./jessica_w1.js?v=1", "./assets/qchars_hd/reimu.webp", "./listen/courses.js?v=2", "./listen/rei.webp"];
+const PRECACHE = ["./grammar-reader.css?v=dec04-layout", "./icons/study-red-180.png", "./icons/study-red-192.png", "./icons/study-red-512.png", "./index.html", "./manifest.json", "./jessica_audio.js?v=1", "./jessica_w1.js?v=1", "./assets/qchars_hd/reimu.webp", "./listen/courses.js?v=2", "./listen/rei.webp", "./listening.html", "./listen-starter.html", "./listen/course.css", "./listen/course.js"];
 const BASE = new URL("./", self.location).pathname;           // "/oxford100/"
 const INDEX_PATHS = [BASE, BASE + "index.html"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CORE).then(c => Promise.all(PRECACHE.map(u =>
-    fetch(new Request(u, { cache: "reload" })).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {})
-  ))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const core = await caches.open(CORE);
+    await core.addAll(PRECACHE.map(u => new Request(new URL(u, self.location), { cache: "reload" })));
+    const listening = await caches.open(LISTEN);
+    for (let i = 1; i <= 8; i++) {
+      const url = new URL("./listen/audio-" + i + ".json", self.location);
+      if (await listening.match(url.href)) continue;
+      const response = await fetch(url.href, { cache: "reload" });
+      if (!response.ok) throw new Error("Listening audio " + response.status);
+      await listening.put(url.href, response);
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", e => {
@@ -58,7 +69,7 @@ async function indexNetworkFirst(e) {
 
 async function cacheFirst(req) {
   const c = await caches.open(CORE);
-  const hit = await c.match(req);
+  const hit = await c.match(req, { ignoreSearch: true });
   if (hit) {
     // 小文件后台更新（manifest / 图标）；版本化的发音包不需要
     if (!/jessica_(audio|w1)/.test(req.url)) fetch(req).then(r => { if (r.ok) c.put(req, r); }).catch(() => {});
@@ -67,6 +78,33 @@ async function cacheFirst(req) {
   const r = await fetch(req);
   if (r.ok) c.put(req, r.clone()).catch(() => {});
   return r;
+}
+
+async function listeningAudio(req) {
+  const key = new URL(req.url);
+  key.search = "";
+  const cache = await caches.open(LISTEN);
+  const saved = await cache.match(key.href);
+  if (saved) return saved;
+  const response = await fetch(req);
+  if (response.ok) await cache.put(key.href, response.clone());
+  return response;
+}
+
+async function studyPage(req) {
+  const key = new URL(req.url);
+  key.search = "";
+  const cache = await caches.open(CORE);
+  try {
+    const response = await fetch(req);
+    if (response.ok) {
+      await cache.put(key.href, response.clone());
+      return response;
+    }
+    return (await cache.match(key.href)) || response;
+  } catch (error) {
+    return (await cache.match(key.href)) || Response.error();
+  }
 }
 
 async function trimAudio(c) {
@@ -113,9 +151,11 @@ self.addEventListener("fetch", e => {
   const rel = url.pathname.slice(BASE.length);
   if (req.mode === "navigate" || INDEX_PATHS.includes(url.pathname)) {
     if (INDEX_PATHS.includes(url.pathname)) e.respondWith(indexNetworkFirst(e));
+    else if (["listening.html", "listen-starter.html"].includes(rel)) e.respondWith(studyPage(req));
     return; // legacy.html 等其他页面：不拦截
   }
-  if (["grammar-reader.css", "manifest.json","icons/study-red-180.png", "icons/study-red-192.png", "icons/study-red-512.png",  "jessica_audio.js", "jessica_w1.js", "assets/qchars_hd/reimu.webp"].includes(rel)) { e.respondWith(cacheFirst(req)); return; }
+  if (/^listen\/audio-[1-8]\.json$/.test(rel)) { e.respondWith(listeningAudio(req)); return; }
+  if (["listen/courses.js", "listen/course.js", "listen/course.css", "listen/rei.webp", "grammar-reader.css", "manifest.json","icons/study-red-180.png", "icons/study-red-192.png", "icons/study-red-512.png",  "jessica_audio.js", "jessica_w1.js", "assets/qchars_hd/reimu.webp"].includes(rel)) { e.respondWith(cacheFirst(req)); return; }
   // 其他（legacy 的 audio_modules_*.js、assets/ 等）：不拦截
 });
 
