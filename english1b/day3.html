@@ -1036,6 +1036,7 @@ input#ans:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(1
 
 .e1b-home{display:block;text-align:center;font-size:.82rem;font-weight:650;color:var(--accent2)!important;text-decoration:none;margin:0 auto;padding:6px 12px;position:relative;z-index:2}
 </style>
+<script src="/Leech772.github.io/english1b/offline.js"></script>
 </head><body>
 <img class="char-deco left" id="charLeft" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
 <img class="char-deco right" id="charRight" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
@@ -1220,11 +1221,11 @@ let S=defaultState();
 /* ---------- persistence: localStorage + IndexedDB + cookie ---------- */
 function setCookie(v){try{document.cookie=KEY+"="+encodeURIComponent(v)+";max-age=31536000;path=/;SameSite=Lax";}catch(e){}}
 function getCookie(){try{const m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}catch(e){return null;}}
-function compact(){return JSON.stringify({c:1,tab:S.tab,w:{queue:S.w.queue,reps:S.w.reps,known:S.w.known,missed:S.w.missed,final:S.w.final},q:{ans:S.q.ans,wrong:S.q.wrong,fixed:S.q.fixed},updated:S.updated});}
+function compact(){return JSON.stringify({c:1,tab:S.tab,w:{queue:S.w.queue,revealed:S.w.revealed,pending:S.w.pending,reps:S.w.reps,known:S.w.known,missed:S.w.missed,final:S.w.final},q:{ans:S.q.ans,wrong:S.q.wrong,fixed:S.q.fixed},updated:S.updated});}
 function idb(fn){try{if(!window.indexedDB)return;const r=indexedDB.open("english1b_day3",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{try{fn(r.result);}catch(e){}};}catch(e){}}
 function save(){S.updated=Date.now();const j=JSON.stringify(S);
  try{localStorage.setItem(KEY,j);}catch(e){}
- const c=compact();setCookie(c.length<3800?c:JSON.stringify({c:1,tab:S.tab,w:{queue:S.w.queue,reps:S.w.reps,known:S.w.known,missed:S.w.missed,final:S.w.final},updated:S.updated}));
+ const c=compact();setCookie(c.length<3800?c:JSON.stringify({c:1,tab:S.tab,w:{queue:S.w.queue,revealed:S.w.revealed,pending:S.w.pending,reps:S.w.reps,known:S.w.known,missed:S.w.missed,final:S.w.final},updated:S.updated}));
  idb(db=>{db.transaction("kv","readwrite").objectStore("kv").put(j,KEY);});
  const el=$("save");if(el){el.classList.add("show");clearTimeout(save.t);save.t=setTimeout(()=>el.classList.remove("show"),900);}
 }
@@ -1264,7 +1265,6 @@ function pickVoice(){if(!window.speechSynthesis)return;const vs=speechSynthesis.
  $("vTip").classList.toggle("show",!voice||score(voice)<70);
  const sel=$("vSel");sel.innerHTML="";vs.sort((a,b)=>score(b)-score(a)).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=(score(v)>=70?"⭐ ":"")+v.name+" ("+v.lang+")";if(voice&&v.name===voice.name)o.selected=true;sel.appendChild(o);});}
 $("vSel").onchange=e=>{S.voice=e.target.value;save();pickVoice();speak("Hello! Let's learn English.");};
-if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 function speak(t,slow){if(!window.speechSynthesis){alert("此浏览器不支持朗读，请用 Chrome / Edge");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=slow?0.6:0.93;speechSynthesis.speak(u);}
 function spkBtns(t){const e=t.replace(/"/g,"&quot;");return ` <button class="mini" data-say="${e}">🔊</button><button class="mini" data-slow="${e}">🐢</button>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say],[data-slow]");if(!b)return;if(b.dataset.say)speak(b.dataset.say,false);else speak(b.dataset.slow,true);});
@@ -1293,15 +1293,15 @@ function renderWords(){const w=cur();const ws=S.w;
 }
 function reveal(msg,cls){S.w.revealed=true;$("fb").textContent=msg;$("fb").className="fb "+cls;save();renderWords();$("bNext").focus();}
 function markMiss(id,need){const ws=S.w;ws.reps[id]=Math.max(ws.reps[id]||0,need);if(!ws.missed.includes(id))ws.missed.push(id);ws.known=ws.known.filter(x=>x!==id);ws.pending="later";}
-$("bSub").onclick=()=>{const w=cur();if(!w)return;const v=norm($("ans").value);if(!v){$("ans").focus();return;}const ws=S.w;
+$("bSub").onclick=()=>{const w=cur();if(!w||S.w.revealed)return;const v=norm($("ans").value);if(!v){$("ans").focus();return;}const ws=S.w;
  if(v===norm(w.en)){const n=ws.reps[w.id]||0;
   if(n>1){ws.reps[w.id]=n-1;ws.pending="later";reveal("✅ 拼对了！还要再拼对 "+(n-1)+" 次，稍后再出现","ok");}
   else{delete ws.reps[w.id];ws.pending="done";reveal("✅ 正确！已掌握","ok");}
  }else{markMiss(w.id,REP_NO);reveal("❌ 拼错了，正确是 "+w.en+"（你写的：" + $("ans").value + "），稍后要再拼对 3 次","bad");}
  S.log.push([Date.now(),w.en,v===norm(w.en)?"ok":"wrong"]);save();};
-$("bFuz").onclick=()=>{const w=cur();if(!w)return;markMiss(w.id,REP_FUZZY);S.log.push([Date.now(),w.en,"fuzzy"]);reveal("🟡 模糊：看清 "+w.en+"，稍后再拼对 2 次","mid");};
-$("bNo").onclick=()=>{const w=cur();if(!w)return;markMiss(w.id,REP_NO);S.log.push([Date.now(),w.en,"no"]);reveal("🔴 不会：正确是 "+w.en+"，跟读两遍，稍后再拼对 3 次","bad");speak(w.en);};
-function next(){const ws=S.w,w=cur();if(!w)return;
+$("bFuz").onclick=()=>{const w=cur();if(!w||S.w.revealed)return;markMiss(w.id,REP_FUZZY);S.log.push([Date.now(),w.en,"fuzzy"]);reveal("🟡 模糊：看清 "+w.en+"，稍后再拼对 2 次","mid");};
+$("bNo").onclick=()=>{const w=cur();if(!w||S.w.revealed)return;markMiss(w.id,REP_NO);S.log.push([Date.now(),w.en,"no"]);reveal("🔴 不会：正确是 "+w.en+"，跟读两遍，稍后再拼对 3 次","bad");speak(w.en);};
+function next(){const ws=S.w,w=cur();if(!w||!ws.revealed)return;
  if(ws.pending==="later")insertLater(w.id);else{ws.queue.shift();if(!ws.known.includes(w.id))ws.known.push(w.id);ws.queue=ws.queue.filter(x=>x!==w.id||(ws.reps[x]||0)>0);}
  ws.pending=null;ws.revealed=false;if(!ws.queue.length)startFinal();
  $("ans").value="";$("fb").textContent="";save();renderWords();if(S.auto&&cur())speak(cur().en);$("ans").focus();}
@@ -1350,8 +1350,8 @@ function renderMem(){const ws=S.w;const miss=ws.missed.map(i=>W[i]);
 
 function renderAll(){renderTabs();$("auto").checked=!!S.auto;
  if(S.tab==="words")renderWords();if(S.tab==="grammar")renderGrammar();if(S.tab==="dialogue")renderDialogue();if(S.tab==="quiz")renderQuiz();if(S.tab==="mem")renderMem();}
-load();renderAll();save();
-window.addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
+load();renderAll();
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 </script>
 <script>window.E1B_PAGE_IDX=2;
 /* E1B_OXUI_V1 · 东方 Q 版角色（与 oxford100 同一套素材）+ iOS 防点不动 */
@@ -1398,7 +1398,7 @@ function boot(){
   decorate();
   try{new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="childList"){later();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   document.addEventListener("click",later,true);
-  var packs=["/oxford100/assets/qchars-pack-0.js?v=20261102hd","/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
+  var packs=["/Leech772.github.io/oxford100/assets/qchars-pack-0.js?v=20261102hd","/Leech772.github.io/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
   setTimeout(function(){packs.forEach(function(src){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){decorate();};s.onerror=function(){};document.head.appendChild(s);});},300);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

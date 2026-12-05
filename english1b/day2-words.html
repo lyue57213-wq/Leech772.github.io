@@ -1019,6 +1019,7 @@ input#ans:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(1
 
 .e1b-home{display:block;text-align:center;font-size:.82rem;font-weight:650;color:var(--accent2)!important;text-decoration:none;margin:0 auto;padding:6px 12px;position:relative;z-index:2}
 </style>
+<script src="/Leech772.github.io/english1b/offline.js"></script>
 </head><body>
 <img class="char-deco left" id="charLeft" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
 <img class="char-deco right" id="charRight" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
@@ -1236,7 +1237,7 @@ function counts(){
   const rep = S.phase==="final" ? Object.keys(S.finalNeed).length : Object.values(S.reps).filter(n=>n>0).length;
   $("cLeft").textContent=left; $("cDone").textContent=S.mastered.length; $("cRep").textContent=rep;
   $("bar").style.width=(S.mastered.length/S.total*100)+"%";
-  $("phase").textContent = S.phase==="final" ? "🔁 模糊/不会词收尾轮：每个词再拼对 1 次" : "第一轮（含间隔重复）";
+  $("phase").textContent = S.phase==="final" ? "🔁 模糊/不会词收尾轮：拼错后需连续拼对 3 次" : "第一轮（含间隔重复）";
   $("phase").className="phase"+(S.phase==="final"?" final":"");
 }
 function render(restoring){
@@ -1248,9 +1249,9 @@ function render(restoring){
   ["card","inputArea"].forEach(x=>$(x).style.display="");
   $("card").classList.remove("rev");
   $("unit").textContent=w.unit;
-  const need = S.phase==="final" ? 1 : (S.reps[id]||0);
+  const need = S.reps[id] || (S.phase==="final" ? 1 : 0);
   $("repTag").style.display = need>0 ? "" : "none";
-  $("repTag").textContent = S.phase==="final" ? "收尾" : "还需拼对 "+need+" 次";
+  $("repTag").textContent = S.phase==="final" && need===1 ? "收尾 · 还需拼对 1 次" : "还需拼对 "+need+" 次";
   $("pos").textContent=w.posZh||"词组";
   $("zh").textContent=w.zh;
   $("en").textContent=w.en; $("phon").textContent=w.phon||"";
@@ -1280,7 +1281,13 @@ function reveal(msg,cls,silent){
 function norm(s){ return String(s||"").trim().toLowerCase().replace(/[’‘']/g,"'").replace(/\s+/g," "); }
 function onCorrect(){
   const id=cur();
-  if(S.phase==="final"){
+  if(S.phase==="final" && (S.reps[id]||0)>1){
+    const remaining=--S.reps[id];
+    insertLater(id,6,9);
+    S.pend="shift";
+    reveal("✅ 正确！还需再拼对 "+remaining+" 次，稍后再出现","ok");
+  } else if(S.phase==="final"){
+    delete S.reps[id];
     delete S.finalNeed[id];
     if(!S.mastered.includes(id)) S.mastered.push(id);
     S.pend="shift";
@@ -1297,20 +1304,15 @@ function onCorrect(){
 function onMiss(level){
   const id=cur();
   addHard(id);
-  if(S.phase==="final"){
-    S.finalNeed[id]=1;
-    insertLater(id,4,6);
-    S.pend="shift";
-  } else {
-    const need = level==="fuzzy" ? REP_FUZZY : REP_NO;
-    S.reps[id]=Math.max(S.reps[id]||0, need);
-    insertLater(id,4,6);
-    S.pend="shift";
-  }
+  if(S.phase==="final") S.finalNeed[id]=1;
+  const need = level==="fuzzy" ? (S.phase==="final" ? 1 : REP_FUZZY) : REP_NO;
+  S.reps[id]=Math.max(S.reps[id]||0, need);
+  insertLater(id,4,6);
+  S.pend="shift";
   const msg = level==="fuzzy" ? "🟡 模糊：记住拼写，之后要再拼对 "+REP_FUZZY+" 次"
            : level==="wrong" ? "❌ 拼错了，正确是 "+WORDS[id].en+"（之后要再拼对 "+REP_NO+" 次）"
            : "🔴 不会：先听、看、读例句，之后要再拼对 "+REP_NO+" 次";
-  reveal(S.phase==="final" ? (level==="fuzzy"?"🟡 还不稳，稍后再来":"❌ 正确是 "+WORDS[id].en+"，稍后再来") : msg, level==="fuzzy"?"mid":"bad");
+  reveal(S.phase==="final" && level==="fuzzy" ? "🟡 还不稳，稍后再来" : msg, level==="fuzzy"?"mid":"bad");
   counts(); save();
 }
 function finishPhase(){
@@ -1514,7 +1516,7 @@ function boot(){
   decorate();
   try{new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="childList"){later();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   document.addEventListener("click",later,true);
-  var packs=["/oxford100/assets/qchars-pack-0.js?v=20261102hd","/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
+  var packs=["/Leech772.github.io/oxford100/assets/qchars-pack-0.js?v=20261102hd","/Leech772.github.io/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
   setTimeout(function(){packs.forEach(function(src){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){decorate();};s.onerror=function(){};document.head.appendChild(s);});},300);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

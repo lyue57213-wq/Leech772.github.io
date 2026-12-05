@@ -348,6 +348,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.08),0 
 
 .e1b-home{display:block;text-align:center;font-size:.82rem;font-weight:650;color:var(--accent2)!important;text-decoration:none;margin:0 auto;padding:6px 12px;position:relative;z-index:2}
 </style>
+<script src="/Leech772.github.io/english1b/offline.js"></script>
 </head>
 <body>
 <img class="char-deco left" id="charLeft" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" aria-hidden="true" decoding="async">
@@ -1334,12 +1335,23 @@ $("wCheck").onclick = () => {
   const ok = val === word.en.toLowerCase();
   const id = wOrder[wi];
   wShowBoth(word); wShown = true;
-  if (ok) { wKnown.add(id); wAgain.delete(id); $("wRes").className = "e1b-res ok"; $("wRes").textContent = "✅ 拼对了：" + word.en; }
-  else { wAgain.add(id); wKnown.delete(id); $("wRes").className = "e1b-res bad"; $("wRes").textContent = "❌ 正确答案：" + word.en + "（你写的：" + val + "）"; }
+  const remaining = day1Spelling.record(word.en, ok);
+  if (remaining === 0) { wKnown.add(id); wAgain.delete(id); }
+  else { wAgain.add(id); wKnown.delete(id); }
+  $("wRes").className = "e1b-res " + (ok ? "ok" : "bad");
+  $("wRes").textContent = ok ? "✅ 拼对了：" + word.en : "❌ 正确答案：" + word.en + "（你写的：" + val + "）";
+  if (remaining) $("wRes").textContent += " · 还需连续拼对 " + remaining + " 次";
   speakText(word.en, ok ? 0.93 : 0.85);
   window.__wDone = true; $("wCheck").style.display = "none"; $("wGo").style.display = ""; $("wAnswer").readOnly = true; wUpdateStats();
 };
-$("wGo").onclick = () => { window.__wDone = false; wi++; wRender(); };
+$("wGo").onclick = () => {
+  if (!window.__wDone) return;
+  if (day1Spelling.remaining(wWord().en) && !wOrder.slice(wi + 1).includes(wOrder[wi])) {
+    wOrder.splice(Math.min(wOrder.length, wi + 4), 0, wOrder[wi]);
+  }
+  wi++;
+  wRender();
+};
 $("wAnswer").addEventListener("keydown", e => { if (e.key === "Enter") $("wCheck").click(); });
 
 /* ===== Quiz ===== */
@@ -1670,7 +1682,7 @@ function boot(){
   decorate();
   try{new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="childList"){later();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   document.addEventListener("click",later,true);
-  var packs=["/oxford100/assets/qchars-pack-0.js?v=20261102hd","/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
+  var packs=["/Leech772.github.io/oxford100/assets/qchars-pack-0.js?v=20261102hd","/Leech772.github.io/oxford100/assets/qchars-pack-1.js?v=20261102hd"];
   setTimeout(function(){packs.forEach(function(src){var s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){decorate();};s.onerror=function(){};document.head.appendChild(s);});},300);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
